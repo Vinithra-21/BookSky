@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>BookSky</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f2f2f2;
+        }
+
+        /* Header */
+        header {
+            background: #ff6f6f;
+            padding: 15px;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        /* Container */
+        .container {
+            padding: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        /* Book Card */
+        .book {
+            background: black;
+            color: white;
+            width: 280px;
+            padding: 15px;
+            border-radius: 10px;
+        }
+
+        .book h2 {
+            color: #ff6f6f;
+            margin-bottom: 5px;
+        }
+
+        .book h4 {
+            margin-bottom: 10px;
+            font-weight: normal;
+        }
+
+        .book p {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .book button {
+            background: #ff6f6f;
+            border: none;
+            padding: 6px 10px;
+            margin-top: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        /* Floating Button */
+        .add-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: #ff6f6f;
+            color: black;
+            font-size: 30px;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            border: none;
+            cursor: pointer;
+        }
+
+        /* Popup Overlay */
+        .popup {
+            background: rgba(0,0,0,0.6);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Popup Box */
+        .popup-box {
+            background: #ff6f6f;
+            width: 300px;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .popup-box input,
+        .popup-box textarea {
+            width: 100%;
+            margin-bottom: 10px;
+            padding: 6px;
+            border: none;
+            outline: none;
+        }
+
+        .popup-box button {
+            padding: 6px 10px;
+            border: none;
+            margin-right: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>Booksky</header>
+
+<div class="container" id="container">
+    <div class="book">
+        <h2>Rich Dad Poor Dad</h2>
+        <h4>Robert</h4>
+        <p>
+            Lorem ipsum dolor sit amet consectetur adipisicing elit.
+            Temporibus natus quae rerum nulla facere suscipit possimus
+            inventore dolores.
+        </p>
+        <button onclick="deleteBook(event)">Delete</button>
+    </div>
+</div>
+
+<button class="add-btn" onclick="openPopup()">+</button>
+
+<div class="popup" id="popup">
+    <div class="popup-box">
+        <input type="text" id="title" placeholder="Book Title">
+        <input type="text" id="author" placeholder="Author Name">
+        <textarea id="desc" placeholder="Short Description"></textarea>
+        <button onclick="addBook()">Add</button>
+        <button onclick="closePopup()">Cancel</button>
+    </div>
+</div>
+
+<script>
+    let popup = document.getElementById("popup");
+    let container = document.getElementById("container");
+
+    function openPopup() {
+        popup.style.display = "flex";
+    }
+
+    function closePopup() {
+        popup.style.display = "none";
+    }
+
+    function addBook() {
+        let title = document.getElementById("title").value;
+        let author = document.getElementById("author").value;
+        let desc = document.getElementById("desc").value;
+
+        if (title === "" || author === "" || desc === "") {
+            alert("Fill all fields");
+            return;
+        }
+
+        let div = document.createElement("div");
+        div.classList.add("book");
+
+        div.innerHTML = `
+            <h2>${title}</h2>
+            <h4>${author}</h4>
+            <p>${desc}</p>
+            <button onclick="deleteBook(event)">Delete</button>
+        `;
+
+        container.appendChild(div);
+        closePopup();
+
+        document.getElementById("title").value = "";
+        document.getElementById("author").value = "";
+        document.getElementById("desc").value = "";
+    }
+
+    function deleteBook(event) {
+        event.target.parentElement.remove();
+    }
+</script>
+
+</body>
+</html>
